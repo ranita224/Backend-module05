@@ -1,0 +1,91 @@
+{
+  "_conversion": {
+    "source": "events.csv",
+    "emptyField": "null",
+    "why": "CSV cannot express null, only empty. The API rejects \"\" for contactPhone and uses null to mean 'there is no contact phone', so an empty text field is read as 'missing' and written as null. An empty NUMERIC field (capacity, ticket_price_santim) is never converted: it is an error and the row must be fixed, because guessing 0 would silently make an event free.",
+    "types": "Every CSV field is text. capacity and ticket_price_santim are converted to integers on purpose; starts_at stays a string (ISO-8601 UTC, ends in Z); phones stay strings.",
+    "phone": "09XXXXXXXX is normalised to +2519XXXXXXXX, the one canonical stored form.",
+    "columns": {
+      "title": "title",
+      "description": "description",
+      "category": "category",
+      "location": "location",
+      "starts_at": "startsAt",
+      "capacity": "capacity",
+      "ticket_price_santim": "ticketPriceSantim",
+      "contact_phone": "contactPhone"
+    }
+  },
+  "events": [
+    {
+      "title": "AI & Machine Learning Workshop",
+      "description": "A hands-on introduction to training your first model. Bring a laptop.",
+      "category": "technology",
+      "location": "Main Hall, Building A",
+      "startsAt": "2028-03-15T11:00:00Z",
+      "capacity": 50,
+      "ticketPriceSantim": 15000,
+      "contactPhone": "+251911234567"
+    },
+    {
+      "title": "The \"Big\" Debate",
+      "description": "Students argue whether AI belongs in the classroom.",
+      "category": "academic",
+      "location": "Auditorium 2",
+      "startsAt": "2028-03-20T14:30:00Z",
+      "capacity": 120,
+      "ticketPriceSantim": 0,
+      "contactPhone": null
+    },
+    {
+      "title": "Hackathon, 24 hours",
+      "description": "Build something useful for campus in one day and one night.",
+      "category": "technology",
+      "location": "Block B,\nRoom 4",
+      "startsAt": "2028-04-02T06:00:00Z",
+      "capacity": 80,
+      "ticketPriceSantim": 15000,
+      "contactPhone": "+251911234567"
+    },
+    {
+      "title": "ጥምቀት የባህል ምሽት",
+      "description": "ባህላዊ ዳንስ፣ ሙዚቃ እና ምግብ ለሁሉም ተማሪዎች የሚቀርብበት ምሽት።",
+      "category": "arts",
+      "location": "ዋና አዳራሽ",
+      "startsAt": "2028-04-08T15:00:00Z",
+      "capacity": 300,
+      "ticketPriceSantim": 0,
+      "contactPhone": "+251922345678"
+    },
+    {
+      "title": "Campus Football Derby",
+      "description": "Faculty of Engineering against Faculty of Science.",
+      "category": "sports",
+      "location": "Sports Ground",
+      "startsAt": "2028-04-10T13:00:00Z",
+      "capacity": 200,
+      "ticketPriceSantim": 5000,
+      "contactPhone": "+251922345678"
+    },
+    {
+      "title": "Career Fair 2028",
+      "description": "Meet employers from banking, telecom and software.",
+      "category": "career",
+      "location": "Exhibition Center",
+      "startsAt": "2028-05-05T07:00:00Z",
+      "capacity": 500,
+      "ticketPriceSantim": 0,
+      "contactPhone": null
+    },
+    {
+      "title": "Poetry & Coffee Evening",
+      "description": "Open-mic poetry with an Ethiopian coffee ceremony.",
+      "category": "arts",
+      "location": "Student Cafe",
+      "startsAt": "2028-05-12T16:00:00Z",
+      "capacity": 30,
+      "ticketPriceSantim": 2500,
+      "contactPhone": "+251933445566"
+    }
+  ]
+}
