@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://campus-events-hub.example/schemas/create-event.schema.json",
+  "title": "CreateEventRequest",
+  "type": "object",
+  "required": ["title", "description", "category", "location", "startsAt", "capacity"],
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+    "category": {
+      "type": "string",
+      "enum": ["technology", "sports", "arts", "career", "social", "academic"]
+    },
+    "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+    "startsAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$"
+    },
+    "capacity": { "type": "integer", "minimum": 1, "maximum": 10000 },
+    "ticketPriceSantim": { "type": "integer", "minimum": 0, "maximum": 10000000 },
+    "contactPhone": {
+      "type": ["string", "null"],
+      "pattern": "^(?:\\+251|0)9\\d{8}$"
+    }
+  }
+}
