@@ -1,0 +1,18 @@
+# Optional: run PostgreSQL in Docker instead of installing it.
+#   docker compose up -d
+# Then use the DATABASE_URL below in .env and run: npm run db:create
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: campus-events-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: campus_events
+    ports:
+      - '5432:5432'
+    volumes:
+      - campus_events_pgdata:/var/lib/postgresql/data
+
+volumes:
+  campus_events_pgdata:
